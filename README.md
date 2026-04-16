@@ -3,6 +3,7 @@ This small project demonstrates:
 - Training a tiny text classifier.
 - Saving the model artifact.
 - Serving predictions via a FastAPI API (`/predict`).
+- Change port to 8000 as ERR_UNSAFE_PORT is a browser restriction (Chrome blocks port 6000), so I switched my host mapping to a safe port.
 
 ## CountVectorizer
 - CountVectorizer is one of the simplest and most effective ways to turn your text dataset into numerical features for an intent‑classification model. 
@@ -20,10 +21,10 @@ This small project demonstrates:
 
 3. Run the API:
     python src/api/app.py
-    The API will be available at http://127.0.0.1:6000
+    The API will be available at http://127.0.0.1:8000
 
 4. Example request:
-    curl -X POST http://127.0.0.1:6000/predict -H "Content-Type: application/json" -d '{"text":"PHP"}'
+    curl -X POST http://127.0.0.1:8000/predict -H "Content-Type: application/json" -d '{"text":"PHP"}'
 
     Response:
     {
@@ -31,7 +32,7 @@ This small project demonstrates:
     }
 ## Troubleshooting
 
-If port 6000 is busy, free it first:
+If port 8000 is busy, free it first:
 
-- `lsof -nP -iTCP:6000 -sTCP:LISTEN`
+- `lsof -nP -iTCP:8000 -sTCP:LISTEN`
 - `kill <pid>`
