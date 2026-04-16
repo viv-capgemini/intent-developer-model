@@ -2,7 +2,7 @@
 This small project demonstrates:
 - Training a tiny text classifier.
 - Saving the model artifact.
-- Serving predictions via a Flask API (`/predict`).
+- Serving predictions via a FastAPI API (`/predict`).
 
 ## CountVectorizer
 - CountVectorizer is one of the simplest and most effective ways to turn your text dataset into numerical features for an intent‑classification model. 
@@ -27,8 +27,11 @@ This small project demonstrates:
 
     Response:
     {
-        {"details":"server\u2011side web development | 1995 | Rasmus Lerdorf | Danish-Canadian"}
+        "details": "server\u2011side web development | 1995 | Rasmus Lerdorf | Danish-Canadian"
     }
-5. Deleting port
-- lsof -nP -iTCP:6000 -sTCP:LISTEN
-kill 55763 && sleep 1 && lsof -nP -iTCP:6000 -sTCP:LISTEN || trueYesyes 
+## Troubleshooting
+
+If port 6000 is busy, free it first:
+
+- `lsof -nP -iTCP:6000 -sTCP:LISTEN`
+- `kill <pid>`

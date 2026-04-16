@@ -4,7 +4,7 @@ services:
   fastapi-app:
     build: .
     ports:
-      - "6000:6000"
-    command: ["gunicorn", "--workers", "4", "--bind", "0.0.0.0:6000", "wsgi:app", "--reload"]
+      - "8000:6000"
+    command: ["gunicorn", "--workers", "4", "--worker-class", "uvicorn.workers.UvicornWorker", "--bind", "0.0.0.0:6000", "src.api.app:app", "--reload"]
     volumes:
       - .:/app

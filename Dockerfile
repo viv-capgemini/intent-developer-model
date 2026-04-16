@@ -19,7 +19,6 @@ RUN apt-get update \
 # Copy app code and model files
 COPY model ./model
 COPY src ./src
-COPY wsgi.py .
 
 # Train the Model
 RUN python3 model/train.py
@@ -27,5 +26,5 @@ RUN python3 model/train.py
 # Expose the port your app runs on
 EXPOSE 6000
 
-# Start the Flask app with gunicorn
-CMD ["gunicorn", "--workers", "4", "--bind", "0.0.0.0:6000", "wsgi:app"]
+# Start the FastAPI app with gunicorn + uvicorn workers
+CMD ["gunicorn", "--workers", "4", "--worker-class", "uvicorn.workers.UvicornWorker", "--bind", "0.0.0.0:6000", "src.api.app:app"]
