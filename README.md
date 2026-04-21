@@ -20,10 +20,13 @@ This small project demonstrates:
     This will create `model/artifacts/intent_model.pkl`.
 
 3. Run the API:
-    python src/api/app.py
+    python3 src/api/app.py
     The API will be available at http://127.0.0.1:8000
 
-4. Example request:
+4. Run the model Using Web Server Gateway Interface(wsgi)
+   `gunicorn --workers 4 --bind 0.0.0.0:8000 wsgi:app`
+
+5. Example request:
     curl -X POST http://127.0.0.1:8000/predict -H "Content-Type: application/json" -d '{"text":"PHP"}'
 
     Response:
