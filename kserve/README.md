@@ -17,3 +17,10 @@ helm install kserve-crd oci://ghcr.io/kserve/charts/kserve-crd \
   -n kserve \
   --wait
 `
+
+# Testing
+
+`curl -s -X POST http://localhost:8088/v1/models/intent-developer:predict \
+  -H "Content-Type: application/json" \
+  -d '{"detail":["PHP]}' | jq
+  `
